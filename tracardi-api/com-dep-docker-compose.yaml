@@ -1,0 +1,86 @@
+version: "3.7"
+name: tracardi-dep
+services:
+
+  tracardi-init:
+    image: tracardi/init:1.1.10
+    environment:
+      AUTO_PROFILE_MERGING: "1234567890-qwertyuiopasdfghjkl"
+      REDIS_HOST: redis://redis:6379
+      PULSAR_HOST: pulsar://pulsar:6650
+      PULSAR_API: http://pulsar:8080
+      PULSAR_CLUSTER: "standalone"
+      LOGGING_LEVEL: "debug"
+      LICENSE: "xxx"
+    networks:
+      - tracardi-network
+    depends_on:
+      pulsar:
+        condition: service_healthy
+
+  pulsar:
+    image: apachepulsar/pulsar:3.3.0
+    container_name: pulsar
+    restart: always
+    ports:
+      - 6650:6650
+      - 8080:8080
+    environment:
+      PULSAR_LOG_LEVEL: "warn"
+    command: bin/pulsar standalone
+    networks:
+      - tracardi-network
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/admin/v2/brokers/health" ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.13.2
+    container_name: elasticsearch
+    environment:
+      bootstrap.memory_lock: "true"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      cluster.name: contextElasticSearch
+    ports:
+      - 9200:9200
+    networks:
+      - tracardi-network
+
+  redis:
+    image: redis
+    restart: always
+    ports:
+      - 6379:6379
+    networks:
+      - tracardi-network
+        
+  mysql:
+    image: mysql:8.3
+    restart: always
+    environment:
+      MYSQL_DATABASE: 'tracardi'
+      MYSQL_ROOT_PASSWORD: 'root'
+    ports:
+      - '3306:3306'
+    expose:
+      - '3306'
+    networks:
+      - tracardi-network
+
+    volumes:
+      - mysql-db:/var/lib/mysql
+
+volumes:
+  elasticsearch-data:
+    driver: local
+  mysql-db:
+    driver: local
+
+networks:
+  tracardi-network:
+    external: true

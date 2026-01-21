@@ -1,0 +1,44 @@
+// 主色调变量
+:root {
+  --primary-color: #67C23A;
+  --primary-light: #85ce61;
+  --primary-dark: #529b2e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// 覆盖 Element Plus 主色调
+.el-button--primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  
+  &:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+  }
+}
+
+.el-link--primary {
+  color: var(--primary-color);
+  
+  &:hover {
+    color: var(--primary-light);
+  }
+}
+
