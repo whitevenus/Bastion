@@ -1,0 +1,10 @@
+*.ipynb
+**.idea/**
+__pycache__/
+*.pyc
+*.log
+
+*demo.py
+.vscode/
+.venv/
+*.env

@@ -81,7 +81,6 @@ onMounted(() => {
   .palette-header {
     padding: 15px;
     border-bottom: 1px solid #e4e7ed;
-
     h3 {
       margin: 0;
       font-size: 16px;
@@ -108,13 +107,13 @@ onMounted(() => {
 
       &:hover {
         background: #ecf5ff;
-        border-color: var(--primary-color);
+        border-color: #D46910;
       }
 
       .node-icon {
         font-size: 18px;
         margin-right: 10px;
-        color: var(--primary-color);
+        color: #D46910;
       }
 
       .node-name {
@@ -125,4 +124,3 @@ onMounted(() => {
   }
 }
 </style>
-

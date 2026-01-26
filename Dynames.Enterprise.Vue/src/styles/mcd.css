@@ -1,0 +1,46 @@
+.edit-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/edit-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 58% 56%!important;
+  }
+
+  .delete-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/delete-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 60%!important;
+  }
+
+  .toufang-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/toufang-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 56%!important;
+  }
+  .detail-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/detail-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 56%!important;
+  }
+  .lock-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/lock-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 46% 56%!important;
+  }
+
+  .operation-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/copy-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 50%!important;
+  }
+
+  .tool-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/tool-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 50%!important;
+  }

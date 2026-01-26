@@ -1,0 +1,23 @@
+/* 
+  相当于全局定义的一个css变量, 用于引用在页面样式的引用中
+  声明：--main-color 
+  使用：var(--main-color)
+  修改：document.body.style.setProperty('--main-color', '#D46910');
+ */
+  :root {
+    /* 主题色 */
+    --main-color:#D46910;
+
+    --main-color-5:rgba(212, 105, 16, 0.5);;
+
+    /* 按钮字体颜色 */
+    --font-color:#fff;
+
+    /* 渐变开始颜色 */
+    --linear-gradient-start: #ff8500;
+
+    /* 渐变结束颜色 */
+    --linear-gradient-end: #ffb770;
+    
+  }
+  

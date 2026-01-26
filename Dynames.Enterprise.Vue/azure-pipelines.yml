@@ -1,0 +1,54 @@
+trigger:
+- develop
+- main
+pr:
+- develop
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'  # Use Ubuntu as the build agent
+
+variables:
+  npm_config_cache: $(Pipeline.Workspace)/.npm  # Cache npm dependencies
+  # The following two variables should be defined in your variable group:
+  # azureStaticWebAppsToken and azureStaticWebAppsPRDToken.
+  # The AZURE_STATIC_WEB_APPS_API_TOKEN variable will be set dynamically via script.
+  ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+    AZURE_STATIC_WEB_APPS_API_TOKEN: '$(azureStaticWebAppsPRDToken)'
+  ${{ else }}:
+    AZURE_STATIC_WEB_APPS_API_TOKEN: '$(azureStaticWebAppsToken)'
+
+steps:
+- task: UseNode@1
+  inputs:
+    version: '16.14.2'  # Use Node.js version 18.x
+  displayName: 'Install Node.js'
+
+- script: |
+    npm install -g npm@latest  # Update npm to the latest version
+    npm install  # Install project dependencies
+  displayName: 'Install npm dependencies'
+
+- bash: |
+    echo "Current branch: $(Build.SourceBranchName)"
+    if [ "$(Build.SourceBranchName)" = "develop" ]; then
+      echo "Branch is develop, running test build."
+      npm run build:test
+    elif [ "$(Build.SourceBranchName)" = "main" ]; then
+      echo "Branch is main, running production build."
+      npm run build
+    else
+      echo "Unknown branch - defaulting to test build."
+      npm run build:test
+    fi
+  displayName: 'Build Vue.js project based on branch'
+
+
+
+- task: AzureStaticWebApp@0
+  inputs:
+    app_location: 'dist'        # Directory containing the build output
+    api_location: ''            # Specify if an API directory exists (leave empty if not)
+    output_location: ''         # Specify if there is an additional output directory (leave empty if not)
+    azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)  # Use the deployment token set above
+  displayName: 'Deploy to Azure Static Web Apps'

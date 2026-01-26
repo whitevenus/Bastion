@@ -1,0 +1,118 @@
+  /* 风格样式提取 */
+
+  .page-title::before {
+    content: "";
+    width: 5px;
+    height:27px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background:var(--main-color);
+  }
+
+  .member-logo-svg {
+    fill: var(--main-color);
+  }
+
+  .ant-btn-link:not([disabled]){
+    &:hover,&:focus,&:active,&:focus-visible{
+      color: var(--main-color);
+    }
+    color: var(--main-color);
+  }
+
+  .member-container {
+    background: linear-gradient(180deg, var(--linear-gradient-start) 0%, var(--linear-gradient-end) 100%); // mcd
+  }
+
+  .progress-title-name {
+    color: var(--font-color);
+    background-color: var(--main-color);
+  }
+
+  .ant-btn-primary:not([disabled]) {
+    color: var(--font-color);
+    background-color: var(--main-color);
+  }
+
+  .login-form-button:hover,
+  .login-form-button:focus,
+  .ant-btn-primary:not([disabled]):hover,
+  .ant-btn-primary:not([disabled]):focus {
+    color: var(--font-color);
+    background-color: var(--main-color);
+    border-color: #000000;
+  }
+
+  .ant-switch-checked {
+    background-color: var(--main-color);
+  }
+  .ant-switch-inner {
+    color: var(--font-color);
+  }
+
+  /* 分页 */
+  .ant-pagination-item-active {
+    background-color: var(--main-color);
+    font-weight: 500!important;
+    border-color: rgba(0,0,0,0)!important;
+  }
+  .ant-pagination-item-active a,
+  .ant-pagination-item-active:focus a {
+    color: var(--font-color);
+  }
+
+  // ant-radio
+  .ant-radio-group-solid .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+    color: var(--font-color);
+    background: var(--main-color);
+    border-color: var(--main-color);
+  }
+  .ant-radio-group-solid .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled):hover {
+    color: rgba(0,0,0,0.85);
+    background: var(--main-color);
+    border-color: var(--main-color);
+  }
+  .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+    background-color: transparent;
+  }
+
+  .ant-radio-checked .ant-radio-inner {
+    border-color: var(--main-color);
+  }
+  .ant-radio-inner::after {
+    background-color: var(--main-color);
+  }
+  // 投放策略列表页的+
+  .components-table-demo-nested .ant-table-row-expand-icon {
+    background: var(--main-color);
+    color: var(--font-color);
+  }
+  .header-avatar {
+    background-color: var(--main-color);
+  }
+ 
+  /*  ant-radio-group  */
+  .ant-radio-group-solid .ant-radio-button-wrapper:hover{
+    color: rgba(0,0,0,0.85);
+    border-color: #000000;
+  }
+  
+  .tag-mangement-radio {
+    .ant-radio-group-solid .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled){
+      color: var(--font-color)!important;
+      background: var(--main-color)!important;
+      border-color: transparent!important;
+    }
+  }
+
+  .user-analysis-radio {
+    .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+      background-color: var(--main-color);
+    }
+    .ant-radio-group-solid .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled){
+      color: #ffffff!important;
+      background: var(--main-color);
+      border-color: var(--main-color);
+    }
+  }

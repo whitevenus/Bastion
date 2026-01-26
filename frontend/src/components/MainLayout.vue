@@ -100,13 +100,13 @@ const toggleCollapse = () => {
       display: flex;
       align-items: center;
       gap: 10px;
-      color: #67C23A;
+      color: #D46910;
       
       .logo-text {
         font-size: 20px;
         font-weight: 700;
         letter-spacing: 1px;
-        background: linear-gradient(90deg, #67C23A, #85ce61);
+        background: linear-gradient(90deg, #D46910, #e57c35);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -127,12 +127,12 @@ const toggleCollapse = () => {
       transition: all 0.3s ease;
       
       &:hover {
-        background-color: rgba(103, 194, 58, 0.15) !important;
+        background-color: rgba(212, 105, 16, 0.15) !important;
       }
       
       &.is-active {
-        background: linear-gradient(90deg, rgba(103, 194, 58, 0.25), rgba(103, 194, 58, 0.1)) !important;
-        color: #67C23A !important;
+        background: linear-gradient(90deg, rgba(212, 105, 16, 0.25), rgba(212, 105, 16, 0.1)) !important;
+        color: #D46910 !important;
         
         &::before {
           content: '';
@@ -142,7 +142,7 @@ const toggleCollapse = () => {
           transform: translateY(-50%);
           width: 3px;
           height: 24px;
-          background: #67C23A;
+          background: #D46910;
           border-radius: 0 3px 3px 0;
         }
       }
@@ -170,8 +170,8 @@ const toggleCollapse = () => {
     transition: all 0.3s ease;
     
     &:hover {
-      background: rgba(103, 194, 58, 0.2);
-      color: #67C23A;
+      background: rgba(212, 105, 16, 0.2);
+      color: #D46910;
     }
   }
 }

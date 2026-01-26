@@ -1,0 +1,28 @@
+[project]
+name = "dynames-enterprise-api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "clickhouse-driver==0.2.9",
+    "cryptography==43.0.0",
+    "dotenv==0.9.9",
+    "fastapi==0.115.8",
+    "loguru==0.7.3",
+    "openpyxl==3.1.5",
+    "oss2==2.19.1",
+    "pandas==2.2.3",
+    "phonenumbers==8.13.55",
+    "psycopg2==2.9.6",
+    "pycryptodome==3.21.0",
+    "pydantic==2.10.6",
+    "pyjwt==2.10.1",
+    "pyodbc==5.2.0",
+    "pytest==7.4.0",
+    "python-dotenv==1.1.1",
+    "python-multipart==0.0.20",
+    "snowflake==1.0.4",
+    "sqlalchemy==2.0.38",
+    "uvicorn==0.34.0",
+]

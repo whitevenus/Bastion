@@ -1,0 +1,16 @@
+node_modules
+/dist/
+/node_cache/
+/tmp.txt
+/.idea/
+/.vscode/
+/.cursor/
+/.windsurf/
+.DS_Store
+**/.DS_Store
+.DS_Store?
+.env
+.env.development
+.env.test
+.env.production
+*.iml

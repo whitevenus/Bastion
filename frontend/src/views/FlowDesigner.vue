@@ -211,7 +211,7 @@ const nodeList = computed(() => [
     type: 'entry-settings',
     name: t('nodePanel.entrySettings'),
     icon: 'Promotion',
-    color: 'linear-gradient(135deg, #67C23A 0%, #85ce61 100%)',
+    color: 'linear-gradient(135deg, #D46910 0%, #e57c35 100%)',
     category: 'entry'
   },
   {
@@ -268,7 +268,7 @@ const initLogicFlow = () => {
           radius: 8
         },
         polyline: {
-          stroke: '#67C23A',
+          stroke: '#D46910',
           strokeWidth: 2
         }
       }
@@ -956,7 +956,7 @@ onBeforeUnmount(() => {
         width: 240px;
         
         :deep(.el-input__wrapper) {
-          border: 2px solid #67C23A;
+          border: 2px solid #D46910;
           border-radius: 4px;
           box-shadow: none;
         }
@@ -981,7 +981,7 @@ onBeforeUnmount(() => {
           background: #f5f7fa;
           
           .edit-icon {
-            color: #67C23A;
+    color: #D46910;
           }
         }
 
@@ -1012,11 +1012,11 @@ onBeforeUnmount(() => {
       padding: 8px 20px;
       
       &:not(.el-button--primary) {
-        border-color: #dcdfe6;
+            border-color: #a85a45;
         
         &:hover {
           color: #67C23A;
-          border-color: #67C23A;
+    border-color: #D46910;
           background: rgba(103, 194, 58, 0.05);
         }
       }
@@ -1169,7 +1169,7 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: 8px;
     padding: 8px 16px;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(212, 105, 16, 0.6);
     border-radius: 20px;
     color: #fff;
     font-size: 12px;

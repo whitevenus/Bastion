@@ -1,0 +1,33 @@
+volumes:
+  bastion_postgres:
+    name: bastion_postgres
+
+services:
+  bastion_postgres:
+    image: postgres:16
+    ports:
+      - "${DOCKER_POSTGRES_MAP_PORT:-5432}:5432"
+    container_name: bastion_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bastion_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-123456}
+      POSTGRES_DB: ${POSTGRES_DB:-bastion}
+      TZ: Asia/Shanghai
+      PGTZ: Asia/Shanghai  # PostgreSQL专用时区变量
+    # 健康检查
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bastion_user} -d ${POSTGRES_DB:-bastion}"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    volumes:
+      - bastion_postgres:/var/lib/postgresql/data
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M

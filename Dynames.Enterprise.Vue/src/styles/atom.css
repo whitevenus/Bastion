@@ -1,0 +1,44 @@
+.edit-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/atom-edit-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 58% 56%!important;
+  }
+.delete-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/atom-delete-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 60%!important;
+}
+.operation-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/atom-copy-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 50%!important;
+}
+
+.toufang-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/atom-toufang-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 56%!important;
+}
+
+.detail-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/atom-detail-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 56%!important;
+  }
+  .lock-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/atom-lock-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 46% 56%!important;
+  }
+.tool-btn-icon {
+    background-position: center!important;
+    background-image: url('../assets/atom-tool-icon.png')!important;
+    background-repeat: no-repeat!important;
+    background-size: 50% 50%!important;
+  }

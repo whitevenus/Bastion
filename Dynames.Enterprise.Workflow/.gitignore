@@ -1,0 +1,11 @@
+*.ipynb
+**.idea/**
+__pycache__/
+*.pyc
+*.log
+*.pyc
+*.log
+*.csv
+*.json
+*demo.py
+*.env
